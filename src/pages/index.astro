@@ -7,7 +7,12 @@ import { tylerTheme } from '../themes/tyler';
 import { loadAthleteSite } from '../lib/athlete-site';
 import ThemeRender from '../components/ThemeRender.astro';
 
+import { offlineResponse } from '../lib/site-config';
+
 export const prerender = false;
+
+const offline = offlineResponse('tyler-baleno');
+if (offline) return offline;
 
 const site = await loadAthleteSite('tyler-baleno');
 if (!site) return new Response('Athlete not found', { status: 404 });

@@ -29,3 +29,16 @@ describe('resolveSlugFromHost', () => {
     expect(resolveSlugFromHost('localhost')).toBeNull();
   });
 });
+
+describe('offlineResponse', () => {
+  it('answers 404 with noindex for a site flagged offline', async () => {
+    const { offlineResponse } = await import('../src/lib/site-config');
+    const res = offlineResponse('tyler-baleno');
+    expect(res?.status).toBe(404);
+    expect(await res!.text()).toContain('noindex');
+  });
+  it('returns null for an unknown slug', async () => {
+    const { offlineResponse } = await import('../src/lib/site-config');
+    expect(offlineResponse('nobody')).toBeNull();
+  });
+});
